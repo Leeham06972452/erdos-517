@@ -1,0 +1,1046 @@
+% The bibliography is included in this source file.
+% Compile with: tectonic proof.tex
+\documentclass[11pt,a4paper,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb}
+\usepackage[margin=28mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Fabry gaps and finite fibres of entire functions:
+    A proof of the Fejer-Polya conjecture},
+  pdfauthor={Liam Price and Jordan Rippon},
+  pdfsubject={A proof of the Fejer-Polya conjecture (Erdos problem 517)},
+  pdfkeywords={entire functions, Fabry gaps, finite fibres, Taylor support}
+}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\sig}{\mathcal{S}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\ol}{\overline}
+
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+
+\title[Fabry gaps and finite fibres]{Fabry gaps and finite fibres of entire functions:\\
+a proof of the Fej\'er--P\'olya conjecture}
+\author{Liam Price}
+\author{Jordan Rippon}
+\date{7 December 2026}
+\keywords{Entire functions, Fabry gaps, finite fibres, Fej\'er--P\'olya conjecture,
+Taylor support}
+
+\begin{document}
+
+\begin{abstract}
+We prove the Fej\'er--P\'olya conjecture: every transcendental entire
+function whose positive Taylor support has zero natural density assumes
+every complex value infinitely often. A finite fibre yields a factorization
+$f-w=P\E^g$, with $P$ a nonzero polynomial. We develop a quantitative
+descent for the exponent $g$. On a suitable circle, a single integer
+dilation concentrates the angles
+at which $\re g$ is close to its maximum. Interpolation then confines the
+significant Taylor coefficients of $P\E^g$ to a small collection of residue
+classes. A derivative-determinant estimate converts approximate linear
+dependence into a Fourier-rank bound, from which a common divisor of the
+dominant degrees is extracted. Removing the corresponding part of the
+exponent reduces its growth while preserving a quantitative support
+condition with multiplicative loss. The resulting iteration contradicts the
+survival of a fixed nonzero Taylor coefficient of the exponent.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and reduction to an exponential factorization}
+\label{sec:introduction}
+
+For an entire function $f(z)=\sum_{n=0}^{\infty}a_nz^n$, define its
+positive Taylor support and support-counting function by
+\[
+  \operatorname{supp}_{+}(f)=\{n\ge1:a_n\ne0\},
+  \qquad
+  N_f(x)=\#\{n\in\operatorname{supp}_{+}(f):n\le x\}.
+\]
+If $f$ is transcendental and its positive support is enumerated as
+$n_1<n_2<\cdots$, the condition $N_f(x)=o(x)$ is equivalent to
+$k/n_k\to0$. Indeed, for $n_k\le x<n_{k+1}$ one has
+$N_f(x)/x\le k/n_k$, with equality at $x=n_k$. This is the
+\emph{Fabry-gap condition} used throughout the paper.
+
+The Fej\'er--P\'olya conjecture asserts that this support condition forces
+every complex value to be assumed infinitely often. Erd\H{o}s recorded the
+question in~\cite[p.~250, Section~IV, question~8]{erdos}; it appears as
+Problem~517 in Bloom's collection~\cite{tracker}. We prove the conjecture
+in the following form.
+
+\begin{theorem}[Main theorem]\label{main}
+Let $f$ be a transcendental entire function satisfying $N_f(x)=o(x)$ as
+$x\to\infty$. Then, for every $w\in\C$, the equation $f(z)=w$ has
+infinitely many solutions in $\C$.
+\end{theorem}
+
+The distinction between finite fibres and deficient values is essential.
+Murai~\cite[Section~5]{murai} constructed an entire function with Fabry gaps
+whose Nevanlinna deficiency at zero is one. Thus the support condition in
+Theorem~\ref{main} permits maximal deficiency, which does not by itself
+imply that the corresponding fibre is finite.
+
+\subsection{Notation and conventions}
+
+For an entire function $H$, write
+\[
+  [z^n]H=\frac{H^{(n)}(0)}{n!},
+  \qquad
+  M_H(r)=\max_{|z|=r}|H(z)|,
+  \qquad
+  \D=z\frac{\dd}{\dd z}.
+\]
+All coefficient indices are integers; inequalities with real cutoffs have
+their literal meaning. All logarithms are natural. The symbols $C$ and $c$
+denote positive absolute constants, which may change from one occurrence
+to the next. Dependence on a fixed parameter is indicated by a subscript.
+The notation $A\ll B$ means $A\le CB$ with the indicated dependence of
+the constant. For a vector $v$ and a subspace $V$ of a finite-dimensional
+coordinate space, $\dist_\infty(v,V)$ denotes distance in the maximum
+norm. If $S\subset I$, the space $\C^S$ is identified with the coordinate
+subspace of $\C^I$ supported on $S$.
+
+\subsection{Finite fibres and polynomial exponents}
+
+\begin{lemma}[Exponential factorization]\label{lem:factorization}
+If a transcendental entire function $f$ has a finite fibre over $w\in\C$,
+then
+\begin{equation}\label{eq:factorization}
+  f-w=P\E^{g_*},\qquad P\ne0,\qquad g_*(0)=0,
+\end{equation}
+where $P$ is a polynomial and $g_*$ is a nonconstant entire function.
+If $N_f(x)=o(x)$, then the positive Taylor support of $P\E^{g_*}$ also
+has zero natural density.
+\end{lemma}
+
+\begin{proof}
+Let $P_0$ be the polynomial whose zeros are the zeros of $f-w$, with their
+multiplicities. The quotient $(f-w)/P_0$ is a zero-free entire function.
+Its logarithmic derivative has an entire primitive, so the quotient has
+the form $\E^{g_0}$ for an entire function $g_0$. Absorbing
+$\E^{g_0(0)}$ into $P_0$ gives~\eqref{eq:factorization}. A constant
+$g_*$ would make $f$ a polynomial, contrary to the hypothesis.
+Finally, subtracting $w$ changes only the constant coefficient.
+\end{proof}
+
+\begin{lemma}[Exclusion of polynomial exponents]\label{lem:polynomial}
+Let $P$ be a nonzero polynomial and $g$ a nonconstant polynomial.
+The positive Taylor support of $P\E^g$ cannot have zero natural density.
+\end{lemma}
+
+\begin{proof}
+Write $P=z^sQ$ with $Q(0)\ne0$, and set $H=Q\E^g$. Dividing by
+$z^s$ shifts the Taylor support by a fixed integer and hence preserves
+the zero-density condition. The identity
+\begin{equation}\label{eq:coefficient-recurrence}
+  Q\D H=(\D Q+Q\D g)H
+\end{equation}
+determines the coefficient of $z^n$ in $H$, for each $n>0$, from the
+preceding $\deg Q+\deg g$ coefficients: the multiplier of the current
+coefficient is $nQ(0)\ne0$. Consequently, a block of
+$\deg Q+\deg g$ consecutive zero coefficients forces every subsequent
+coefficient to vanish. Zero natural density provides arbitrarily long
+blocks of consecutive zero coefficients, so it would force $H$ to be a
+polynomial. This contradicts the transcendence of $Q\E^g$.
+\end{proof}
+
+It therefore suffices to exclude a factorization~\eqref{eq:factorization}
+with $g_*$ transcendental and with zero-density Taylor support on the
+left-hand side.
+
+\subsection{Outline of the proof}
+
+The descent uses the vanishing Taylor coefficients at two scales. Near the
+largest coefficients of $P\E^g$, the support condition makes most residue
+projections small on a disk. Dividing derivatives by the corresponding
+exponentials converts this smallness, initially available on a tiny disk,
+into a rank bound for Fourier rows at much lower degrees. When the relevant
+rotations of $g$ differ substantially, a second use of the rank estimate
+reduces their number by at least a factor of two. At the terminal stage,
+the rotations are close, and the subgroup they generate supplies a common
+divisor. Removing the terms in degrees divisible by this divisor decreases
+the growth of the exponent while preserving the counting condition.
+
+Section~\ref{sec:descent} states the descent proposition and gives the
+deduction of the main theorem from it. Sections~\ref{sec:circle}
+and~\ref{sec:angles} select a regular circle and concentrate the high
+angles. Section~\ref{sec:interpolate} establishes the residue-projection
+bounds. Sections~\ref{sec:rank} and~\ref{sec:split} develop the rank
+argument and extract the common divisor. Section~\ref{sec:finish}
+completes the descent by propagating the counting condition.
+
+\section{The quantitative descent and its iteration}\label{sec:descent}
+
+Throughout the descent, $g$ is obtained by retaining a subset of the
+Taylor terms of the fixed function $g_*$. In particular, $g(0)=0$.
+Set
+\[
+  F=P\E^g,\qquad
+  G(t)=\log M_g(\E^t),\qquad
+  \sig_X(F,r)=
+  \{n\in\Z_{\ge0}:n\le X,\ |[z^n]F|r^n\ge\E^{-X}\}.
+\]
+The set $\sig_X(F,r)$ records the coefficients that are significant at
+radius $r$ and cutoff $X$.
+
+\begin{definition}[Quantitative counting condition]\label{def:counting}
+Let $\eta>0$ and $Y_0>0$. A triple $(F,r,X)$ satisfies the counting
+condition with parameters $\eta,Y_0$ if, for every real
+$Y_0\le Y\le X$, there is a real $y\in[Y/2,Y]$ such that
+\begin{equation}\label{count}
+  \#\bigl(\sig_X(F,r)\cap[0,y)\bigr)\le\eta y.
+\end{equation}
+\end{definition}
+
+The variable endpoint permits counting over complete residue periods.
+The original series $P\E^{g_*}=f-w$ satisfies this condition for every
+fixed $\eta>0$ and all sufficiently large $Y_0$, uniformly in $r$ and
+$X$, because its Taylor support has zero natural density.
+
+\begin{prop}[One descent step]\label{step}
+Suppose that $g$ retains a fixed nonzero Taylor term of positive degree
+of $g_*$. Let $a$ be sufficiently large, and let
+\[
+  B\ge M_g(\E^a)G(a)^{20}.
+\]
+Assume that $(F,\E^a,B)$ satisfies~\eqref{count} with parameters
+$0<\eta<1/4$ and $Y_0$, and that $G$ and its right derivative are
+sufficiently large throughout $[a-1,a]$. Then there exist
+$t\le b\le a$, with $t\in[a-1,a]$, and numbers
+\[
+  L=G(t),\qquad q=G'_+(t),\qquad q\le L^{1.01},\qquad
+  a-t\le C\bigl(q^{-0.3}+L^{-0.01}\bigr),
+\]
+with the following properties. There is an integer $d\ge1/\eta'$, where
+$\eta'=\eta(1+Cq^{-0.1})$, such that the functions
+\[
+  g_{\mathrm{new}}(z)=\sum_{d\nmid n}[z^n]g\,z^n,
+  \qquad F_{\mathrm{new}}=P\E^{g_{\mathrm{new}}}
+\]
+satisfy, for some cutoff $B_{\mathrm{new}}$,
+\begin{equation}\label{endstep}
+\begin{gathered}
+  M_{g_{\mathrm{new}}}(\E^b)\le\E^{L/5},\\
+  (F_{\mathrm{new}},\E^b,B_{\mathrm{new}})
+  \text{ satisfies \eqref{count} with parameters }\eta',Y_0.
+\end{gathered}
+\end{equation}
+Moreover,
+\[
+  B_{\mathrm{new}}\ge M_{g_{\mathrm{new}}}(\E^b)L^{20},
+  \qquad B_{\mathrm{new}}\ge\E^{L/20}.
+\]
+\end{prop}
+
+The constant $C$ and the lower threshold on the right derivative are
+absolute. The thresholds on $a$ and $G$ may depend on $P$, $g_*$,
+$Y_0$, and the retained nonzero term; they are understood uniformly over
+the coefficient subseries of $g_*$ occurring in the descent. Cauchy's
+estimate applied to the retained term gives $G(s)\ge s-O(1)$. Hence
+$b=O(L)$, and
+\[
+  \log^+|P(z)|=O_P(L)\qquad (|z|\le2\E^b).
+\]
+
+\begin{proof}[Deduction of Theorem~\ref{main} from Proposition~\ref{step}]
+Choose a sufficiently large index $k$ with $[z^k]g_*\ne0$, set
+$\eta_0=1/(10k)$, and choose $Y_0$ for the initial counting condition.
+Start with $g=g_*$, $a=T$, where $T$ is sufficiently large, and any
+admissible cutoff $B$.
+
+As long as the $k$-th term is retained, Cauchy's estimate and the absolute
+coefficient sum of $g_*$ at radius one give, uniformly for
+$s\in[T-2,T]$,
+\[
+  G(s)\ge ks+\log|[z^k]g_*|,\qquad
+  G(0)\le C_*,\qquad
+  G'_+(s)\ge\frac{G(s)-C_*}{s}.
+\]
+The last inequality follows from convexity of $G$, which is a consequence
+of the three-circles theorem. For $T$ sufficiently large, each selected
+pair $L_j,q_j$ therefore satisfies
+\[
+  L_j\ge kT/2,\qquad q_j\ge L_j/(2T).
+\]
+
+After a completed step, replace $a$ by $b$. Monotonicity and
+\eqref{endstep} imply $L_{j+1}\le L_j/5$. The new cutoff satisfies the
+input inequality for the next step whenever the retained term survives.
+Consequently, for any finite prefix of the iteration and any fixed
+$\alpha>0$,
+\[
+  \sum_jq_j^{-\alpha}\ll_\alpha k^{-\alpha},
+  \qquad
+  \sum_jL_j^{-\alpha}\ll_\alpha(kT)^{-\alpha}.
+\]
+These estimates follow by summing backwards from the final index and
+using geometric growth of the preceding $L_j$.
+
+Choose $k$, and then $T$, so that the total decrease in $a$ is less than
+$1/2$ and the product of the counting-condition factors is less than
+$2$. The same estimates include the prospective next step, since its
+$L$ and $q$ are selected before deletion. It follows that $d>k$ at
+every step, so the $k$-th Taylor term survives. This closes the induction.
+The resulting indefinite geometric decrease of $L_j$ contradicts the
+lower bound $L_j\ge kT/2$.
+\end{proof}
+
+\section{Regular growth and coefficient localization}\label{sec:circle}
+
+Once $t$ has been selected, set $A=\E^L$. Throughout this section,
+$L$ and $q$ are assumed to exceed fixed sufficiently large constants.
+Define $U(s)=\max_\theta\re g(\E^{s+\ii\theta})$. Since $U$ is the
+logarithm of the maximum modulus of $\E^g$, it is convex.
+
+\subsection{A regular interval for logarithmic growth}
+
+The point $t$ in Proposition~\ref{step} can be chosen so that
+\begin{equation}\label{reg}
+ t+q^{-0.65}\le a,\qquad
+ 0\le G(t+x)-L-qx\le 1\qquad (|x|\le q^{-0.65}).
+\end{equation}
+To estimate the length of the exceptional set, write $p=G'_+$.
+On the set $Q\le p<2Q$, failure of the upper bound in
+\eqref{reg} forces an increase of at least $Q^{0.65}$ in $p$ on the
+interval of radius $Q^{-0.65}$ about the point. This follows by
+integrating the deviation of the slope from its value at the centre.
+By monotonicity, a disjoint collection of these intervals has
+$O(1+Q^{0.35})$ members; the two end intervals may cross the
+boundaries of the slope range. Enlarging each interval in a maximal
+disjoint collection by a factor of five covers all exceptional centres.
+Summation over dyadic ranges starting at $q_0$ bounds the exceptional length
+where $p\ge q_0$ by $O(q_0^{-0.3})$. On the region $G\ge L_0>1$, the set
+$p>G^{1.01}$ has length at most $\int_{L_0}^\infty u^{-1.01}\dd u$,
+as follows by integration against $\dd G$. The required margin at the
+right endpoint removes
+at most $q_0^{-0.65}$. These estimates yield an admissible point in
+$[a-1,a]$. Select such a point sufficiently close to the supremum of
+all admissible points in that interval. On $[t,a]$, the same estimates
+apply with $q_0=q$ and $L_0=L$, while the distance to the supremum
+can be taken smaller than $G(a)^{-1}$. This gives the asserted bound
+for $a-t$.
+
+For any $\theta$, the holomorphic function
+\[
+       u\longmapsto A^{-1}\E^{-u}
+              g\big(\exp(t+\ii\theta+u/q)\big)
+\]
+is bounded by $\E$ on $|u|\le q^{0.35}$. On the concentric disk
+of half that radius, its first two derivatives are $O(q^{-0.35})$
+and $O(q^{-0.70})$, respectively. Consequently, with $s=t+x/q$ and
+$A_x=A\E^x$, the following estimates hold uniformly for
+$|x|\le 6\log q$:
+\begin{align}
+ M_g(\E^s),\ U(s)&=A_x(1+O(q^{-0.3})),\label{envel}\\
+ \D^j g(z)&=q^j\big(g(z)+O(A_xq^{-0.35})\big)
+ \qquad (|z|=\E^s,\ j=1,2).\label{der}
+\end{align}
+For the lower bound on $U$, begin at a point of maximum modulus
+at logarithmic radius $t$. Move radially by $x/q$ in logarithmic
+coordinates, and change the argument by at most $\pi/q$ so that the
+principal factor becomes positive. The derivative estimate controls
+the variation of the remaining factor.
+
+Restrict now to $0\le x\le 4\log q$, and set
+$n(x)=U'_+(t+x/q)$ and $N=qA$. At a point attaining $U$, the radial
+derivative is $qA_x(1+O(q^{-0.3}))$. It follows that
+\begin{equation}\label{nx}
+ n(x)=N\E^x(1+O(q^{-0.3})),\qquad
+ n(y)-n(x)\ge (1-Cq^{-0.3})N(\E^y-\E^x)\quad(y>x).
+\end{equation}
+The first assertion follows by taking limits of maximizers from the
+right. For the second assertion, \eqref{der} shows that, at every
+maximizing angle, the second derivative in $x$ of the real part is at
+least $(1-Cq^{-0.3})A_x$. Subtracting $(1-C' q^{-0.3})A_x$, for a
+slightly larger constant $C'$, gives a locally convex maximum.
+Indeed, in a neighbourhood of each $x$, only angles close to the
+compact set of maximizing angles can attain the maximum, and their
+adjusted second derivatives remain positive. Local convexity on an
+interval implies convexity, proving \eqref{nx}.
+In particular, $v(x)=\log n(x)$ increases at least at a fixed
+positive rate in the sense of differences. Subtracting the continuous
+increasing term in \eqref{nx} shows that the total length of the
+intervals skipped by jumps of $n$ is $O(q^{-0.3}Nq^4)$.
+
+\subsection{Exceptional radii and high angles}
+
+Exclude the points at which $U$ is not differentiable. Also exclude
+those $x$ for which the variation of $U'_+$ on one of the intervals
+$[s-\Delta,s+\Delta]$ exceeds the corresponding bound below:
+\begin{equation}\label{var}
+\begin{array}{c|cc}
+ \Delta & A^{-0.25}/q & A^{-0.05}/q\\ \hline
+ \text{bound} & qA^{0.78} & qA^{0.97}.
+\end{array}
+\end{equation}
+Integration of the increments of the monotone derivative, together
+with \eqref{nx} on a slightly enlarged interval, shows that the
+excluded set of $x$ has measure $O(q^5 A^{-0.02})$. At any remaining
+$x$, set $R=\E^s$, $U=U(s)$, and $n=n(x)$. An angle is called
+\emph{high} if
+\begin{equation}\label{high}
+               \re g(R\E^{\ii\theta})\ge U-A^{0.90}.
+\end{equation}
+At every high angle,
+\begin{equation}\label{near}
+       |\D g(R\E^{\ii\theta})-n|\le qA^{0.98}.
+\end{equation}
+To control the real part, compare the radial Taylor expansions at
+the two offsets $\pm A^{-0.05}/q$ with the upper bounds in
+\eqref{var}. After division by the offset, the loss is at most
+$qA^{0.95}+O(q A_x A^{-0.05})$ in addition to the variation bound.
+For the imaginary part, use angular offsets of the same size and the
+upper bound $U$; the angular derivative is $-\im\D g$. All remainder
+terms are controlled by \eqref{der}. Since $q\le L^{1.01}$, the
+powers of $q$ are absorbed by the available margins in the powers of
+$A$.
+
+\section{Simultaneous concentration of high angles}\label{sec:angles}
+
+\begin{lemma}[Simultaneous angular concentration]\label{angles}
+After excluding a further set of $x$ of measure $O(q^{-6})$, every
+remaining $x$ admits a positive integer $h\le\exp(L^{0.90})$ such that
+\[
+           \dist(h\theta,2\pi\Z)\le q^{-8}
+                 \qquad\text{for every high angle }\theta.
+\]
+\end{lemma}
+
+\begin{proof}
+The construction must accommodate a number of distinct peaks that
+may exceed $L$. Set $v_0=\log N$ and partition the circle into
+$O(q^{0.8})$ intervals of length at most $q^{-0.8}$. In each interval
+containing a high angle for at least one eligible $x$, choose such an
+angle $\theta_c$ and lift the interval to the real line around it.
+By \eqref{envel}--\eqref{der} the function
+\[
+ \psi_c(u)=\frac{\D g(\exp(t+\ii\theta_c+u/q))}{qA\E^u}
+\]
+has modulus at least $1/2$ at $u=0$, since its variation up to
+$4\log q$ is $O(q^{-0.35}\log q)$. It is bounded on
+$|u|\le q^{0.35}/3$, where its derivative is $O(q^{-0.35})$.
+Consequently, on $|u|\le c_0q^{0.35}$ for a sufficiently small
+absolute constant $c_0>0$, it admits a logarithm bounded by an
+absolute constant, with argument at zero chosen in $[-\pi,\pi]$.
+The derivative of $\Phi_c(u)=u+\log\psi_c(u)$ differs from one by
+$O(q^{-0.35})$. Integration along segments shows that $\Phi_c$ is
+one-to-one there, and Rouch\'e's theorem shows that its image contains
+the disk of half that radius. The inverse defines a holomorphic
+function
+\[
+        Z_c(w)=t+\ii\theta_c+
+          q^{-1}\Phi_c^{-1}(w-v_0),
+ \qquad \D g(\exp Z_c(w))=\E^w .
+\]
+In particular, $|Z_c(w)-t-\ii\theta_c|\ll q^{-0.65}$ throughout
+the indicated $w$-disk. If an angle in the interval satisfies
+\eqref{high}, then \eqref{near} and the Lipschitz bound for the
+inverse imply
+\begin{equation}\label{lift}
+      |s+\ii\theta-Z_c(v+2\pi\ii j)|\le \exp(-0.015L),
+      \quad v=v(x),\quad |j|\le H=\lceil C_0q^{0.2}\rceil .
+\end{equation}
+Indeed, the corresponding $u$ has imaginary part of modulus at most
+$q^{0.2}$, and the logarithm of $\D g/n$ near one is
+$O(A^{-0.02})$. Here $C_0$ is a sufficiently large absolute constant.
+
+For a holomorphic function $Z$, write $Z^*(w)=\ol{Z(\ol w)}$.
+Consider the following family of $O(q)$ functions:
+\[
+       T_{cj}(w)=Z_c(w+2\pi\ii j)+Z_c^*(w-2\pi\ii j)
+                         \qquad (|j|\le H).
+\]
+For real $w$, each function equals twice the real part of its first
+summand. Since the real constants $2t$ cancel, all pairwise
+differences are bounded by an absolute constant on
+$|w-v_0|\le c_1 q^{0.35}$.
+
+Except on a set of real $v\in[v_0-1,v_0+5\log q]$ of length
+$O(q^{-8})$, each such difference $J$ satisfies the implication
+\begin{equation}\label{small}
+ |J(v)|\le \E^{-0.01L}
+ \quad\Longrightarrow\quad
+ \sup_{|w-v_0|\le 200H}|J(w)|\le \exp(-L^{0.96}).
+\end{equation}
+To prove this, suppose that the small-value set of a particular
+difference has measure at least $q^{-10}$. By successively excluding
+intervals, choose $p=\lfloor c_2 L/\log q\rfloor$ real interpolation
+nodes in that set, separated by at least $q^{-10}/(3p)$. On the
+smaller disk, the interpolation polynomial is bounded by
+$\E^{-0.01L}(Cq^{11})^p$.
+Indeed, after ordering the nodes, the denominator at the $j$-th node
+contains the factorial factor $(j-1)!(p-j)!$ in addition to the
+separation raised to the power $p-1$. The contour remainder on the circle
+of radius $c_1 q^{0.35}$ is $O((C q^{-0.15})^p)$ by Cauchy's formula
+with the nodal polynomial. Taking $c_2$ sufficiently small gives
+\eqref{small}, since both bounds are $\exp(-cL)$ for some $c>0$.
+The exceptional sets associated with the remaining differences have
+total measure $O(q^2 q^{-10})$. The Lipschitz bound for the inverse of
+$v(x)$ transfers this exclusion to the $x$-variable.
+
+Fix a remaining $x$, and let $K_c$ be the set of indices that occur
+in \eqref{lift} at this $x$. Discard any cell for which
+$K_c=\varnothing$. Choose one corresponding function
+$T_{cj}$ and denote it by $T$. At the real point $v$, every such
+$T_{cj}$ is within $2\exp(-0.015L)$ of $2s$ by \eqref{lift}.
+Equation \eqref{small} therefore implies that all these functions
+agree with $T$ up to $O(\exp(-L^{0.96}))$ on the smaller disk. The
+radius $200H$ accommodates every imaginary translate used below.
+For a fixed cell, set
+\[
+ X_j=Z_c(v+2\pi\ii j),\quad Y_j=Z_c^*(v+2\pi\ii j),\quad
+ T_l=T(v+2\pi\ii l).
+\]
+Writing $\xi=\exp(-L^{0.96})$, we have, for $k\in K_c$ and
+$|l|\le 25H$,
+\[
+             X_{l+k}+Y_{l-k}=T_l+O(\xi).
+\]
+In particular, for $a',b'\in K_c$ and $|j|\le 20H$,
+\begin{equation}\label{paths}
+ X_{j+2(a'-b')}-X_j=T_{j+a'-2b'}-T_{j-b'}+O(\xi).
+\end{equation}
+Subtracting two equations with the same $Y$ index gives this
+identity. The quantities $T_l$ are independent of the cell.
+
+At most two initial values of $X$ are needed in each cell. If
+$K_c$ is not a singleton, set $d_0=\gcd(K_c-K_c)>0$. The indices in
+$K_c$ lie in at most two classes modulo $2d_0$. Within each class,
+every index can be reached from a fixed representative in $O(H)$
+steps of the form $2(a'-b')$, with all intermediate indices in
+$[-20H,20H]$. To verify this, divide the steps by $2d_0$. Their
+largest positive value $M$ is itself an available step, and the
+steps generate $\Z/M\Z$. A simple path modulo $M$ has length at
+most $M$. After each step, reduction to $[0,M)$ requires at most one
+step $\pm M$. The required final displacement in these units has
+modulus at most $M$, so at most two further adjustments are needed.
+Rescaling proves the assertion. If $K_c$ is a singleton, retain its
+single value.
+
+Apply simultaneous Dirichlet approximation to the imaginary parts,
+divided by $2\pi$, of all initial values and of $T_l$ for
+$|l|\le25H$. This is a collection of $O(q^{0.8})$ real numbers.
+Subdividing the unit cube into boxes of side at most $q^{-11}$
+produces a single integer
+$1\le h\le\exp(C q^{0.8}\log q)\le\exp(L^{0.90})$ that brings all
+these numbers within $q^{-11}$ of integers after multiplication by
+$h$. Summing \eqref{paths} along the paths gives accumulated error
+$O(H(q^{-11}+h\xi))$. The error contributed by \eqref{lift} is at
+most $h\E^{-0.015L}$. These bounds yield the stated estimate for
+$h\theta$.
+\end{proof}
+
+\section{Interpolation and residue projections}\label{sec:interpolate}
+
+\subsection{Selection of a sparse coefficient window}
+
+We select the value of $x$ to which Lemma~\ref{angles} will be
+applied. Set $W=A^{0.8}$ and $S=\sig_B(F,\E^a)$. There is an
+eligible $x$ such that
+\begin{equation}\label{window}
+          \#(S\cap[n(x)-W,n(x)+W])
+             \le 2W\eta(1+O(q^{-0.2})).
+\end{equation}
+For this purpose, take $Y=Nq^4/2\le B$ and choose an endpoint $y$
+as in \eqref{count}. Within $[2N,y-W]$, the values $n(x)$ of eligible
+points cover a set of measure at least $(1-O(q^{-0.3}))y$. To
+establish this assertion, write
+$n(x)=(1-Cq^{-0.3})N\E^x+p(x)$ with $p$ nondecreasing of total
+variation $O(q^{-0.3}Nq^4)$ by \eqref{nx}. The measure of the image of
+the excluded intervals is at most $Nq^4$ times their total length, plus this
+variation; the latter also accounts for skipped values. For measurable
+exceptional sets, cover by open intervals and take the infimum.
+The integral of the count over eligible centres is at most
+$2W\#(S\cap[0,y))\le2W\eta y$, because each integer contributes on
+an interval of length at most $2W$; the upper endpoint may be omitted.
+Dividing by the measure of the eligible centres proves
+\eqref{window}. Thus the density loss is relative, even when $\eta$
+is very small.
+
+\subsection{Uniform bounds for residue projections}
+
+Fix this $x$ and the corresponding integer $h$. Set $b=t+x/q$,
+$R=\E^b$, $u=U(b)$, and $c_m=[z^m]F$. For $0\le l<h$, define
+\[
+        F_l^{[h]}(z)=\sum_{m\equiv l\pmod h} c_m z^m .
+\]
+We show that there is a set $\mathcal{B}$ of residue classes, of
+cardinality at most $\eta(1+Cq^{-0.1})h$, such that
+\begin{equation}\label{projections}
+   \max_{|z|\le R}|F_l^{[h]}(z)|\le \exp(u-A^{0.52})
+                   \qquad(l\notin\mathcal{B}).
+\end{equation}
+
+First consider the coefficients with $|m-n|>W$. Their total
+absolute mass, weighted by $R^m$, is at most $\exp(u-A^{0.53})$.
+Indeed, apply Cauchy's estimate at the radii with logarithms
+$b\pm\Delta$, where $\Delta=A^{-0.25}/q$. By \eqref{var}, the
+upper bound for the exponent is
+\[
+       u+O_P(1+b)-|m-n|\Delta+qA^{0.78}\Delta .
+\]
+The claimed estimate follows by summing the geometric tails and
+using $W\Delta=A^{0.55}/q$.
+
+Within the window, set $D_0=2W/h$. Each residue class contains
+$D_0+O(1)$ indices. Call a class exceptional if fewer than
+$D_0 q^{-2}$ of its indices lie outside $S$. Each exceptional class
+contains at least $(1-2q^{-2})D_0$ members of $S$, so \eqref{window}
+gives the asserted bound for the cardinality of the exceptional set
+$\mathcal{B}$.
+
+For a nonexceptional residue $l$, apply Cauchy's formula on the
+circle of radius $R$ and restrict the integral to the high angles.
+For real $y$, define
+\[
+ J(y)=\frac{1}{2\pi}\int_{\mathrm{high}}
+ F(R\E^{\ii\theta})\E^{-\ii l\theta}
+             \exp(-\ii y\,\phi(\theta))\,\dd\theta ,
+ \quad \phi(\theta)\equiv h\theta\pmod {2\pi},\quad
+                 |\phi(\theta)|\le q^{-8}.
+\]
+At an integer $j$ corresponding to a window index $m=l+jh$, the
+quantity $J(j)$ differs from $c_mR^m$ by at most
+$\exp(u-A^{0.90}+O_P(1+b))$. In particular, if $m\notin S$, then
+$|J(j)|\le\exp(u-A^{0.90}/2)$, because $m\le B$ and $R\le\E^a$.
+Differentiation under the integral also gives
+$|J^{(p)}(y)|\le\exp(u+O_P(1+b))q^{-8p}$ on the real line.
+
+Interpolate at $p=\lfloor D_0 q^{-2}\rfloor$ integer nodes of this
+type. At every window index, the factorial estimate for separated
+nodes bounds the sum of the absolute Lagrange weights by
+$(C D_0/p)^p$. The integral formula for divided differences bounds
+the remainder by $\exp(u+O_P(1+b))(C D_0 q^{-8}/p)^p$; the same
+estimate follows by applying the real remainder formula to the real
+and imaginary parts separately. Since $p\ge A^{0.79}$ for
+sufficiently large $L$, both contributions remain bounded by
+$\exp(u-A^{0.75})$ after summation over the window. Combining this
+with the two tail estimates and the maximum principle proves
+\eqref{projections}.
+
+\section{Smallness estimates and Fourier rank}\label{sec:rank}
+
+This section establishes the determinant estimate required in the
+two rank arguments. Let $\omega=\exp(2\pi\ii/h)$, with
+$h\le\exp(L^{0.90})$, and define
+\[
+       v_I(n)=(\omega^{jn})_{j\in I},\qquad
+       r_X(I)=\dim\operatorname{span}\{v_I(n):n\in\sig_X(F,R)\},
+             \qquad I\subset\Z/h\Z .
+\]
+The reference radius in $r_X$ remains $R$ throughout, including
+when functions are evaluated on a smaller disk. Write
+$Z=\exp(L^{0.93})$.
+
+\subsection{Bounds for Fourier minors}
+
+Every nonzero square minor of size at most $h$ in a matrix of powers
+of $\omega$ has modulus at least $\exp(-Z)$. Such a minor is an
+algebraic integer in a field of degree at most $h$. Its other
+conjugates have modulus at most $h!$, while its norm is a nonzero
+integer; moreover, $h\log(h!)\le Z$ for sufficiently large $L$.
+The same argument applies to negative powers of $\omega$.
+By the cofactor formula, solving a system on a nonsingular submatrix
+therefore incurs a factor of at most $\exp(2Z)$ in the maximum norm.
+In particular, a vector whose image under such a matrix has norm at
+most $\epsilon$ lies within $\epsilon\exp(2Z)$ of the kernel.
+Indeed, solve for a correction on a row and column basis; the
+remaining rows are linear combinations of the selected rows.
+
+\subsection{A determinant estimate for normalized derivatives}
+
+\begin{lemma}[Normalized derivative determinants]\label{jet}
+Let $I$ have at most $L^4$ elements, and let $1\le r\le R$.
+On the disk $|z|\le 1+L^{-10}$, define
+\[
+        H_j(z)=P(r\omega^j z)\exp p_j(z),\quad
+        p_j(z)=g(r\omega^j z)-p_*(z),\qquad j\in I,
+\]
+where $p_*$ is holomorphic, $p_*(0)=0$, and
+$|p_j|,|p_*|\le \exp(2L)$ there. Assume $\log R=O(L)$.
+Suppose that, on a disk of radius $\exp(-6L)$ centred at a point
+of modulus $1-2\exp(-6L)$,
+\begin{equation}\label{approxsub}
+   \dist_\infty\big((H_j(z))_{j\in I},V\big)
+         \le\exp(\min_{j\in I}\re p_j(z)-E)
+\end{equation}
+for a fixed subspace $V\subset\C^I$, where
+$\exp(0.07L)\le E\le\exp(0.6L)$.
+Then $r_K(I)\le\dim V$ for $K=E/L^{60}$.
+\end{lemma}
+
+\begin{proof}
+Set $s_0=\dim V+1$ and suppose $s_0\le |I|$.
+For any choice of $s_0$ derivative orders $0\le n\le K$ and $s_0$
+columns, consider the holomorphic determinant with entries
+\begin{equation}\label{jets}
+               \exp(-p_j(z))\,H_j^{(n)}(z)/n! .
+\end{equation}
+On $|z|\le 1+L^{-10}/2$ each entry is bounded by
+$\exp(C_P(K+1)L)$ by Cauchy's formula on circles of radius
+$\exp(-8L)$. Indeed, the variation of each exponent there is less
+than one by the Cauchy derivative bound for $p_j$.
+Hence the logarithm of the modulus of the determinant is at most
+$K L^7$. On the concentric disk of half the radius in
+\eqref{approxsub}, apply the same Cauchy formula in the quotient by
+$V$. Before normalization of the columns, each derivative row lies
+within $\exp(\min_j\re p_j(z)-E+1+8LK)$ of $V$. After normalization,
+it lies within $\exp(-E+1+8LK)$ of a diagonally transformed subspace
+that is the same for every row at that point. Restricting the columns
+cannot increase this dimension. Multilinearity therefore bounds the
+logarithm of the modulus of the determinant on this disk by $-E/2$.
+
+To propagate this bound to the origin, let $D=1+L^{-10}/2$, let
+$z_0$ be the centre of the small disk, and consider the positive
+Green function of the disk of radius $D$:
+\[
+             \Gamma(z)=\log\left|
+                  \frac{D^2-\ol{z_0}z}{D(z-z_0)}\right|.
+\]
+It vanishes on the outer boundary, is at most $8L$ on the inner
+boundary of radius $\exp(-6L)/2$ around $z_0$, and satisfies
+$\Gamma(0)\ge cL^{-10}$. The subharmonic maximum principle, applied with
+majorant $K L^7-E\Gamma/(16L)$, bounds the logarithm of the modulus
+at zero by
+$K L^7-cE/(16L^{11})\le -E/L^{13}$.
+
+Suppose now that $r_K(I)\ge s_0$. Then a nonzero Fourier minor
+exists on $s_0$ rows indexed by $\sig_K(F,R)$ and $s_0$ columns of
+$I$. At zero, the corresponding unnormalized Taylor rows of the
+rotations of $F$ at radius $r$ are $c_n r^n v_I(n)$. These rows are
+obtained from the Taylor rows of $H_j$ by multiplication by the
+common series $\exp p_*$.
+Its coefficients through $K$ are bounded by $\exp(4L(K+1))$,
+using Cauchy's formula at $\exp(-4L)$ and $p_*(0)=0$.
+At zero, the normalized entries in \eqref{jets} are precisely the
+Taylor entries of $H_j$. Expansion in rows, using the estimates for
+all lower orders, bounds the modulus of the selected determinant for
+$F$ by $\exp(-E/L^{13}+K L^7)$. On the other hand, the algebraic
+estimate above gives the lower bound
+$\exp(-Z-s_0 K(1+\log(R/r)))$. These inequalities contradict
+$K=E/L^{60}$ when $L$ is sufficiently large.
+\end{proof}
+
+\subsection{The initial rank estimate}
+
+Choose $R\E^{\ii\theta_*}$ at which the real part of $g$ equals
+$u$, and define $u_j=\re g(R\E^{\ii\theta_*}\omega^j)$. At most
+$Cq$ indices satisfy $u_j\ge u-2A^{0.4}$. Indeed, \eqref{lift}
+places each corresponding angle within $\exp(-0.015L)$ of one of
+$O(q)$ numbers, whereas distinct angles are separated modulo $2\pi$
+by at least $2\pi/h$. Choose a gap in the list of losses $u-u_j$
+within $[A^{0.4},2A^{0.4}]$, of length at least
+$A^{0.4}/(Cq+1)$, and retain the nonempty set $J$ on the side of
+smaller loss. On the small disk in
+Lemma~\ref{jet} with centre $(1-2\E^{-6L})\E^{\ii\theta_*}$ the
+exponents $g(R\omega^j z)$ change from their values at the boundary
+point by less than one, by \eqref{reg}. They are bounded by
+$\exp(2L)$ on $|z|\le 1+L^{-10}$.
+
+By Fourier inversion the sums
+$\sum_j\omega^{-lj}F(R\omega^j z)$ equal $hF_l^{[h]}(Rz)$.
+For $l\notin\mathcal{B}$, \eqref{projections} and the gap just chosen
+bound the same sums restricted to $J$ by
+$\exp(\min_{j\in J}\re g(R\omega^j z)-A^{0.38})$ on the small disk.
+The kernel estimate therefore gives \eqref{approxsub} with $E=A^{0.36}$,
+$p_*=0$, $r=R$, and $V$ the kernel on $\C^J$ of the rows
+$(\omega^{-lj})_{j\in J}$, $l\notin\mathcal{B}$.
+
+Extend vectors by zero to the cyclic group. Then $V$ lies in the
+intersection of the coordinate space supported on $J$ and the
+Fourier space supported on $\mathcal{B}$. The product of their
+orthogonal projections has trace $|J|\card{\mathcal{B}}/h$, because
+the diagonal entries of the Fourier projection are
+$\card{\mathcal{B}}/h$. This trace is at least the dimension of the
+intersection: choose an orthonormal basis of the coordinate space
+whose initial vectors form a basis of the intersection. Lemma~\ref{jet},
+together with monotonicity in the cutoff, now gives
+\begin{equation}\label{first}
+        1\le |J|\le Cq,\qquad
+        r_X(J)\le\eta'|J|,\qquad X=A^{0.12}.
+\end{equation}
+Here and subsequently, $\eta'=\eta(1+Cq^{-0.1})$, with $C$ a
+fixed sufficiently large constant. Throughout the rank argument,
+the sets of significant indices contain the first nonzero index of
+$P$, since $g(0)=0$ and $R$ is large. In particular, a singleton
+cannot satisfy \eqref{first} when $\eta'<1$.
+
+\section{Extraction of a common divisor}\label{sec:split}
+
+We reduce the set of rotations in \eqref{first} while keeping $h$,
+$R$, and $F$ fixed. Set $\Lambda=(\log L)^4$. Starting from
+\eqref{first}, at each stage choose a nonempty subset $I\subset J$
+that minimizes $r_X(I)/|I|=\rho$. In particular, $\rho\le\eta'$.
+Write
+\[
+ V_I=\operatorname{span}\{v_I(n):n\in\sig_X(F,R)\}.
+\]
+For every $S\subset I$, the subspace supported on $S$ satisfies
+\begin{equation}\label{min}
+ \dim(V_I\cap \C^S)=r_X(I)-r_X(I\setminus S)\le \rho |S|.
+\end{equation}
+We identify each coordinate subspace with its extension by zero.
+Define the diameter
+\[
+ D_I(r)=\max_{i,j\in I}M_{g(\omega^i\,\cdot)-g(\omega^j\,\cdot)}(r).
+\]
+The iteration stops when
+\begin{equation}\label{stop}
+                 D_I(R)\le X\E^{-\Lambda}.
+\end{equation}
+Otherwise, replace $J$ by a nonempty subset $S\subset I$ with
+$|S|\le |I|/2$, and replace $X$ by $X'\ge X\E^{-5\Lambda}$, while
+preserving $r_{X'}(S)\le\eta'|S|$. The construction below supplies
+such a replacement. There are therefore $O(\log L)$ iterations,
+and throughout the construction,
+\begin{equation}\label{Xbounds}
+                A^{0.10}\le X\le A^{0.12}.
+\end{equation}
+The lower bound remains valid for
+$1+\lceil\log_2(Cq)\rceil$ steps, since $(\log L)^5=o(L)$.
+The diameter vanishes when the set is a singleton.
+
+\subsection{Sign reversal on a smaller circle}
+
+Assume that \eqref{stop} fails. After omitting identically zero
+differences, $\ell(s)=\log D_I(\E^s)$ is the maximum of finitely
+many convex functions and hence is convex. Its slopes are at least
+one, because every difference vanishes at the origin. Consider the
+band
+\begin{equation}\label{band}
+       \log X-3\Lambda\le\ell(s)\le \log X-2\Lambda .
+\end{equation}
+This interval of values is attained before $\log R=b$. The right
+slopes throughout the band are at most $L^5$: by \eqref{reg},
+$\ell(b+L^{-3})\le 2L$, and the secant to that point bounds these
+slopes. All radii in the band exceed one for sufficiently large
+$L$, owing to the uniform bound on the absolute coefficient sum of
+$g$ at radius one.
+
+Partition $[1,L^5]$ into intervals of ratio $1+10^{-6}$.
+Monotonicity of the slopes implies that one such interval accounts
+for a range of $\ell$-values of length at least $2000$ when $L$ is
+large: the band has length $\Lambda$, while there are only
+$O(\log L)$ slope intervals. Indeed, the preimage of each slope
+interval under $\ell'_+$ is an interval, and omitting jump points
+removes no length from the continuous $\ell$-image. Let $p$ be the
+lower endpoint of the selected slope interval. Choose $s$ sufficiently
+far from the endpoints of the corresponding part of the band that
+\[
+ |\ell(s+x/p)-\ell(s)-x|\le10^{-6}|x|
+                         \qquad(|x|\le 500,\ x\in\R).
+\]
+Set $r=\E^s$ and $D=D_I(r)$. Choose a point $z_*$ of modulus $r$
+at which one difference has modulus $D$. For every difference $H$,
+the function
+\[
+                D^{-1}\exp(-w)H(z_*\exp(w/p))
+\]
+is bounded by $\exp(0.0005)$ for $|w|\le 500$. Cauchy's estimate
+therefore bounds its variation from its value at zero, on
+$|w|\le 2\pi$, by $2\pi\exp(0.0005)/(500-2\pi)<0.02$.
+
+Fix $j_0\in I$ and define
+$H_j^{\circ}(z)=g(\omega^j z)-g(\omega^{j_0}z)$. Choose
+$|\theta|\le\pi$ so that rotation by $\theta$ takes the maximizing
+difference at $z_*$ to $D$, and choose a second argument differing
+by $\pi$ and having modulus at most $2\pi$. At the two corresponding
+points, $z_*\exp(\ii\theta/p)$ and its counterpart on $|z|=r$,
+the lists of real parts of $H_j^\circ$ differ entrywise by at most
+$0.02D$ from a list of range at least $D$ and its negative,
+respectively. The sets of indices lying within $D/4$ of the two
+respective maxima are consequently disjoint. At one point, denoted
+$r\E^{\ii\beta}$, that set has cardinality at most $|I|/2$.
+Choose a gap among the losses from this maximum in $[D/10,D/5]$,
+of length at least $D/(10(|I|+1))$. The retained set $S$ is
+nonempty, satisfies $|S|\le |I|/2$, and has each retained real part
+exceeding every discarded real part by at least the gap length.
+
+\subsection{Transfer of the rank bound}
+
+On the unit disk, define
+\[
+       p_*(z)=g(r\omega^{j_0}z),\quad p_j(z)=H_j^\circ(rz),\qquad
+       H_j(z)=\exp(-p_*(z))F(r\omega^j z).
+\]
+The preceding choice and the bound $p\le L^5$ give
+$|p_j(z)|\le 2D$ on $|z|\le1+2L^{-10}$. Equation \eqref{reg}
+also gives $|p_*|\le\exp(2L)$ there. We first establish the
+uniform approximation
+\begin{equation}\label{approxVI}
+          \dist_\infty((H_j(z))_{j\in I},V_I)
+                 \le \exp(-X/L^{15})\qquad (|z|\le1).
+\end{equation}
+Truncate at $m=\lfloor X/L^3\rfloor$. Before multiplication by the
+common exponential, the $n$-th Taylor row for $n\le m$ is
+$c_n r^n v_I(n)$. Because $r\le R$, this row either belongs to
+$V_I$ or has norm at most $\exp(-X)$. As in Lemma~\ref{jet}, the
+coefficients of $\exp(-p_*)$ through degree $m$ are bounded by
+$\exp(4L(m+1))$. The truncated product is therefore within
+$\exp(-X/2)$ of $V_I$ on the disk. For the tail of the product,
+apply Cauchy's estimate on the larger disk, where $|p_j|\le 2D$.
+The resulting logarithmic bound is at most
+\[
+        2D+O_P(L+\log L)-m L^{-10}/2<-2X/L^{15}
+\]
+by \eqref{band}, proving \eqref{approxVI}. This tail estimate is
+applied after removal of the common exponential.
+
+On the disk of radius $\E^{-6L}$ centred at
+$(1-2\E^{-6L})\E^{\ii\beta}$, the real parts differ by at most one
+from their boundary values at $\E^{\ii\beta}$. Put
+$\mu(z)=\min_{j\in S}\re p_j(z)$. The gap estimate and the bound
+for the polynomial factor show that the discarded components have
+modulus at most $\exp(\mu(z)-D/L^7)$. The error in
+\eqref{approxVI} is smaller, since $\mu(z)\ge-2D$ and
+$D\le X\E^{-2\Lambda}$.
+Choose a vector of $V_I$ realizing the approximation. Its projection
+onto $I\setminus S$ can be cancelled within $V_I$ with norm at most
+$\exp(3Z)$ times the norm of that projection. To do so, select a
+basis of the projected span from the projected Fourier rows, solve
+on a nonsingular minor, and lift using the same rows on all of $I$.
+The required estimate is the cofactor bound established in
+Section~\ref{sec:rank}.
+
+Thus \eqref{approxsub} holds on $S$ for $V=V_I\cap\C^S$ with
+$E=D/L^9$. Lemma~\ref{jet} and \eqref{min} give
+\[
+       X'=D/L^{69}\ge X\E^{-5\Lambda},\qquad
+       r_{X'}(S)\le\rho |S|.
+\]
+The size assumptions of Lemma~\ref{jet} follow from \eqref{band}
+and \eqref{Xbounds}. This establishes the iterative step.
+
+\subsection{The common modulus and the reduced exponent}
+
+For the terminal set $I$, let $d$ be the order of the subgroup
+generated by $\omega^{i-j}$ for $i,j\in I$. The indices in $I$
+determine distinct points in a single coset of the group of $d$-th
+roots of unity. Set $\mathcal{A}=\sig_X(F,R)\bmod d$. After a
+common nonzero scaling of each row, $V_I$ is obtained by restricting
+the Fourier rows indexed by $\mathcal{A}$, for the cyclic group of
+order $d$, to these points. The restricted unitarily normalized
+Fourier matrix has squared Hilbert--Schmidt norm
+$\card{\mathcal{A}}|I|/d$ and operator norm at most one. Hence
+\begin{equation}\label{A}
+          1\le\card{\mathcal{A}}\le d\, r_X(I)/|I|\le d\eta'.
+\end{equation}
+
+We now estimate the part of $g$ supported on degrees not divisible
+by $d$. Write $g_n=[z^n]g$. Equation \eqref{reg} yields
+$M_g(R(1+L^{-3}))\le\exp(2L)$, and therefore
+\[
+           \sum_{n>L^6}|g_n|R^n\le \exp(-L^2)
+\]
+for sufficiently large $L$. Since $M_g(R)\ge A$, there is an
+index $1\le n\le L^6$ with $|g_n|R^n\ge A/(2L^6)$. If
+$d\nmid n$, then some $i,j\in I$ satisfy
+$\omega^{in}\ne\omega^{jn}$. Their separation is at least $1/h$.
+As $h\le\exp(L^{0.90})$ and $X\le A^{0.12}$, Cauchy's estimate
+for the difference would then contradict \eqref{stop}. It follows
+that $d\le L^6$. For every index not divisible by $d$, the same
+separation can now be bounded below by $1/d$. Thus
+\begin{equation}\label{strip}
+     M_{g_{\mathrm{new}}}(R)
+       \le L^6 d X\E^{-\Lambda}+\exp(-L^2)
+       \le X\exp(-\Lambda/2).
+\end{equation}
+
+\section{Preservation of the counting condition}\label{sec:finish}
+
+Set $B_{\mathrm{new}}=X/L^4$. Equations \eqref{Xbounds} and
+\eqref{strip} give all the size requirements in Proposition~\ref{step}.
+The series $\exp(-(g-g_{\mathrm{new}}))$ has constant term
+one and is supported on multiples of $d$. Its coefficients through
+degree $B_{\mathrm{new}}$, weighted at radius $R$, are bounded by
+$\exp(4L(B_{\mathrm{new}}+1))$. For this bound, apply Cauchy's estimate
+at radius $R\exp(-4L)$, use $|g_n|R^n\le \exp(2L)$, and sum
+the geometric majorant beginning at degree one.
+The identity
+\[
+           F_{\mathrm{new}}=F\exp(-(g-g_{\mathrm{new}})),
+\]
+therefore shows that every coefficient with index $n\le B_{\mathrm{new}}$
+whose residue lies outside $\mathcal{A}$ has weighted modulus at most
+\[
+         (B_{\mathrm{new}}+1)\exp(-X+4L(B_{\mathrm{new}}+1))
+                         <\exp(-B_{\mathrm{new}}).
+\]
+Consequently, every new significant index lies in a residue class
+belonging to $\mathcal{A}$. The coefficients at indices $n<d$ are
+unchanged.
+
+Let $Y_0\le Y\le B_{\mathrm{new}}$. If $Y<d$, apply the preceding
+counting condition at $Y$, using $R\le\E^a$ and $B_{\mathrm{new}}\le B$.
+If $Y\ge d$, choose $y=d\lfloor Y/d\rfloor\in[Y/2,Y]$. The
+half-open interval $[0,y)$ is a union of complete periods, so
+\eqref{A} bounds the count by $\eta' y$ with no endpoint loss.
+This establishes \eqref{count} for the next step and completes the
+proof of Proposition~\ref{step}. The deduction in
+Section~\ref{sec:descent} then yields Theorem~\ref{main}.
+
+Finally, compactness and the identity theorem imply that an infinite
+fibre of a nonconstant entire function is unbounded. Thus the
+conclusion also gives a preimage outside every prescribed disk.
+
+\enlargethispage{2\baselineskip}
+\section*{AI disclosure}
+GPT-6.2 Astra found the proof presented in this paper and produced the
+Lean formalisation. The authors take responsibility for the
+mathematical claims, the formalisation, and the published work.
+
+\begin{thebibliography}{9}
+
+\bibitem{erdos}
+P.~Erd\H{o}s,
+\emph{Some unsolved problems},
+Publ. Math. Inst. Hung. Acad. Sci., Ser.~A
+\textbf{6} (1961), 221--254;
+see p.~250, Section~IV, question~8.
+\url{https://www.renyi.hu/~p_erdos/1961-22.pdf}.
+
+\bibitem{tracker}
+T.~F.~Bloom,
+\emph{Erd\H{o}s Problem \#517},
+Erd\H{o}s Problems,
+\url{https://www.erdosproblems.com/517}
+(accessed 7 December 2026).
+
+\bibitem{murai}
+T.~Murai,
+\emph{The deficiency of entire functions with Fej\'er gaps},
+Ann. Inst. Fourier (Grenoble)
+\textbf{33} (1983), no.~3, 39--58.
+\url{https://doi.org/10.5802/aif.930}.
+
+\end{thebibliography}
+
+\end{document}
